@@ -1299,6 +1299,59 @@
   .mm-srow-t { font-size: 13.5px; font-weight: 800; color: var(--text); }
   .mm-srow-e { font-size: 12.4px; color: var(--text-soft); margin-top: 2px; }
 
+  /* Part 6 (L1) Visual & Interactive Architecture Lab Styles */
+  .l1-hero { background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(99,102,241,0.14)); border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; }
+  .l1-evo-card { background: #0a1020; border: 1.5px solid #263a61; border-radius: 16px; padding: 18px; margin-bottom: 22px; box-shadow: 0 12px 30px rgba(2,6,23,0.35); }
+  .l1-stage-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .l1-stab { border: 1px solid #2a3c61; background: #111b31; color: #94a3b8; padding: 10px 10px; border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.16s ease; }
+  .l1-stab:hover { border-color: #38bdf8; color: #e2e8f0; }
+  .l1-stab.active { background: linear-gradient(135deg, rgba(2,132,199,0.28), rgba(99,102,241,0.22)); border-color: #38bdf8; color: #f8fafc; box-shadow: 0 0 0 1px rgba(56,189,248,0.3); }
+  .l1-stab-k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: #38bdf8; text-transform: uppercase; }
+  .l1-stab-v { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; color: inherit; }
+  .l1-svg-wrap { background: #070d19; border: 1px solid #1b2842; border-radius: 12px; padding: 10px 8px; overflow-x: auto; }
+  .l1-svg-wrap svg { display: block; width: 100%; min-width: 680px; height: auto; }
+  .l1-node { transition: opacity 0.25s ease, transform 0.25s ease; }
+  .l1-node.off { opacity: 0.16; }
+  .l1-node.new rect { stroke: #fbbf24 !important; stroke-width: 2.5 !important; }
+  .l1-edge { stroke-dasharray: 6 5; animation: e2eDash 1.4s linear infinite; transition: opacity 0.25s ease; }
+  .l1-edge.off { opacity: 0.08; animation: none; }
+  .l1-evo-info { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #1f2e4d; }
+  .l1-evo-box { background: #0f172a; border: 1px solid #1e2d4d; border-radius: 11px; padding: 12px 14px; color: #e2e8f0; font-size: 13px; }
+  .l1-evo-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .l1-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .l1-chip { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 99px; font-size: 11.8px; font-weight: 700; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); color: #7dd3fc; text-decoration: none; }
+  .l1-chip:hover { background: #0284c7; color: #fff; }
+
+  .l1-lab-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .l1-lab-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .l1-lab-title { font-size: 16.5px; font-weight: 800; color: var(--text); }
+  .l1-metric-pill { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 99px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+  .l1-bbf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .l1-bbf-col { border-radius: 12px; padding: 13px 14px; font-size: 13px; line-height: 1.55; border: 1px solid var(--border); background: var(--bg); }
+  .l1-bbf-col.col-build { border-top: 3px solid #38bdf8; }
+  .l1-bbf-col.col-break { border-top: 3px solid #f43f5e; background: var(--red-bg); border-color: var(--red-border); }
+  .l1-bbf-col.col-fix { border-top: 3px solid #22c55e; background: var(--green-bg); border-color: var(--green-border); }
+  .l1-bbf-tag { display: inline-block; font-size: 10.8px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .col-build .l1-bbf-tag { color: #38bdf8; }
+  .col-break .l1-bbf-tag { color: #fb7185; }
+  .col-fix .l1-bbf-tag { color: #4ade80; }
+  .l1-bar-row { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .l1-bar-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+  .l1-bar-track { height: 7px; border-radius: 99px; background: rgba(148,163,184,0.18); margin-top: 6px; overflow: hidden; }
+  .l1-bar-fill-bad { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f43f5e, #fb923c); }
+  .l1-bar-fill-ok { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981, #38bdf8); }
+
+  .l1-chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .l1-chk-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .l1-chk-card h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .l1-chk-item { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; font-size: 13px; cursor: pointer; color: var(--text-soft); }
+  .l1-chk-item input { margin-top: 3px; accent-color: #22c55e; width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+  .l1-chk-item.done { text-decoration: line-through; opacity: 0.65; }
+  .l1-score-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  @media (max-width: 860px) {
+    .l1-stage-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .l1-evo-info, .l1-bbf-grid, .l1-chk-grid, .l1-bar-row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -11992,72 +12045,271 @@ class ContractSecurityIntegrationTest {
   <nav class="pager"><a class="pbtn prev" href="#sec-34" data-jump="34">← 34 AI Evaluation, Guardrails &amp; Prompt Injection Defense</a><a class="pbtn next" href="#sec-P7" data-jump="P7">🛡️ P7 Security Audit Thực chiến (25 điểm đỏ) →</a></nav>
 </article>
 <article class="lesson" id="sec-L1" data-id="L1" data-kind="playbook">
-  <div class="meta show-m">PHẦN 6 · THỰC HÀNH END-TO-END · TỪ KIẾN THỨC RỜI RẠC → HỆ THỐNG HOÀN CHỈNH</div>
-  <h1>🧪 L1 · Lộ trình Build → Break → Fix: Ghép 35 Concepts thành Hệ thống thật</h1>
-  <p class="lead">Đọc 35 concepts rời rạc chỉ cho bạn <strong>danh sách linh kiện</strong>. Bài này đóng vai trò "bàn lắp ráp": nối toàn bộ 5 phần trong sổ tay theo tư duy <strong>Tiến hóa từ nút thắt (Evolutionary Design)</strong> và đưa ra <strong>3 bài Lab chạy ngay trên máy</strong> để bạn tự tay làm sập hệ thống bằng tải thật rồi tự cứu bằng chính các concept vừa học.</p>
+  <div class="meta show-m">PHẦN 6 · THỰC HÀNH END-TO-END · SƠ ĐỒ TIẾN HÓA &amp; 3 LAB BUILD → BREAK → FIX</div>
+  <h1>🧪 L1 · Ghép 35 Concepts thành Hệ thống Hoàn chỉnh</h1>
 
-  <details class="sec sec-fold" open>
-    <summary class="sec-title"><span>1. Bức tranh Tiến hóa: Lắp đúng linh kiện theo từng mốc tải (100 → 1M users)</span><span class="sum-acts"><span class="fold-chev">▾</span></span></summary>
-    <div class="sec-body">
-      <div class="box">
-        <p style="margin-bottom:10px;">Đừng nhét Kafka, Redis, Sharding, Microservices từ ngày đầu tiên. Mọi hệ thống bền vững đều đi qua <strong>4 nấc tiến hóa</strong> — chỉ lôi concept ra dùng khi nút thắt thật xuất hiện:</p>
-        <ul class="deep-list">
-          <li><strong>Nấc 1 (100 → 1.000 users) — Chạy đúng &amp; Sạch trước:</strong> 1 Modular Monolith (<a href="#sec-26" data-jump="26" style="color:var(--accent);font-weight:700;">#26</a>) + 1 PostgreSQL chuẩn kiểu dữ liệu &amp; Index khóa ngoại (<a href="#sec-P1" data-jump="P1" style="color:var(--accent);font-weight:700;">P1</a>) + Auth chuẩn (<a href="#sec-28" data-jump="28" style="color:var(--accent);font-weight:700;">#28</a>) + Khung thiết kế 5 bước (<a href="#sec-P0" data-jump="P0" style="color:var(--accent);font-weight:700;">P0</a>).</li>
-          <li><strong>Nấc 2 (1.000 → 10.000 users) — Nút thắt Đọc chậm &amp; Tải đột biến:</strong> Đọc <code>EXPLAIN ANALYZE</code> đánh Composite Index (<a href="#sec-7" data-jump="7" style="color:var(--accent);font-weight:700;">#07</a>) → đổi sang Cursor Pagination (<a href="#sec-15" data-jump="15" style="color:var(--accent);font-weight:700;">#15</a>) → lắp Redis Cache + chống Stampede (<a href="#sec-11" data-jump="11" style="color:var(--accent);font-weight:700;">#11</a>, <a href="#sec-12" data-jump="12" style="color:var(--accent);font-weight:700;">#12</a>) → CDN cho ảnh/static (<a href="#sec-13" data-jump="13" style="color:var(--accent);font-weight:700;">#13</a>) → Rate Limit ở Gateway (<a href="#sec-4" data-jump="4" style="color:var(--accent);font-weight:700;">#04</a>).</li>
-          <li><strong>Nấc 3 (10.000 → 100.000 users) — Nút thắt Ghi đồng thời &amp; Sập dây chuyền:</strong> App Stateless chạy nhiều instance sau Load Balancer (<a href="#sec-2" data-jump="2" style="color:var(--accent);font-weight:700;">#02</a>) → Chống bán âm / Race Condition bằng ACID + Lock + Idempotency (<a href="#sec-6" data-jump="6" style="color:var(--accent);font-weight:700;">#06</a>, <a href="#sec-17" data-jump="17" style="color:var(--accent);font-weight:700;">#17</a>, <a href="#sec-21" data-jump="21" style="color:var(--accent);font-weight:700;">#21</a>) → Đẩy việc nặng ra Queue + Outbox + DLQ (<a href="#sec-16" data-jump="16" style="color:var(--accent);font-weight:700;">#16</a>, <a href="#sec-18" data-jump="18" style="color:var(--accent);font-weight:700;">#18</a>, <a href="#sec-23" data-jump="23" style="color:var(--accent);font-weight:700;">#23</a>) → Timeout + Circuit Breaker (<a href="#sec-22" data-jump="22" style="color:var(--accent);font-weight:700;">#22</a>).</li>
-          <li><strong>Nấc 4 (100.000+ users) — Vận hành Production không downtime:</strong> Read Replica &amp; Partitioning/Sharding (<a href="#sec-8" data-jump="8" style="color:var(--accent);font-weight:700;">#08</a>, <a href="#sec-9" data-jump="9" style="color:var(--accent);font-weight:700;">#09</a>) → Zero-Downtime Migration + Graceful Shutdown (<a href="#sec-24" data-jump="24" style="color:var(--accent);font-weight:700;">#24</a>, <a href="#sec-25" data-jump="25" style="color:var(--accent);font-weight:700;">#25</a>) → Full Observability Logs/Metrics/Tracing (<a href="#sec-29" data-jump="29" style="color:var(--accent);font-weight:700;">#29</a>) → Khóa hồi quy bằng Testcontainers &amp; CI Gates (<a href="#sec-35" data-jump="35" style="color:var(--accent);font-weight:700;">#35</a>).</li>
-        </ul>
+  <div class="l1-hero">
+    <p style="font-size:14.2px;line-height:1.65;margin:0;">Đọc rời 35 concepts chỉ giúp bạn biết <strong>từng linh kiện</strong>. Để thực sự xây được hệ thống, hãy bấm qua <strong>4 nấc tiến hóa trực quan bên dưới</strong> để xem linh kiện nào bật sáng ở từng mốc tải, sau đó thực hành <strong>3 Lab Build → Break → Fix</strong> và tự tick bảng năng lực.</p>
+  </div>
+
+  <!-- INTERACTIVE EVOLUTIONARY ARCHITECTURE MAP -->
+  <div class="l1-evo-card" id="l1EvoCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <div class="e2e-kicker">Bản đồ Tiến hóa Kiến trúc (Bấm từng nấc để xem hệ thống lớn lên)</div>
+        <h2 class="e2e-h2">Từ 100 users → 100.000+ users: Nút thắt nào → Bật linh kiện đó</h2>
+      </div>
+      <span class="e2e-total" id="l1StageBadge">Nấc 1 · ~10 QPS</span>
+    </div>
+
+    <div class="l1-stage-tabs">
+      <button type="button" class="l1-stab active" data-l1-stage="1"><span class="l1-stab-k">Nấc 1 · Khởi đầu</span><span class="l1-stab-v">100 – 1K users</span></button>
+      <button type="button" class="l1-stab" data-l1-stage="2"><span class="l1-stab-k">Nấc 2 · Đọc chậm</span><span class="l1-stab-v">1K – 10K users</span></button>
+      <button type="button" class="l1-stab" data-l1-stage="3"><span class="l1-stab-k">Nấc 3 · Nghẽn ghi</span><span class="l1-stab-v">10K – 100K users</span></button>
+      <button type="button" class="l1-stab" data-l1-stage="4"><span class="l1-stab-k">Nấc 4 · Production</span><span class="l1-stab-v">100K – 1M+ users</span></button>
+    </div>
+
+    <div class="l1-svg-wrap">
+      <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="l1Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#38bdf8" />
+          </marker>
+          <marker id="l1ArrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#fbbf24" />
+          </marker>
+        </defs>
+
+        <!-- Edges -->
+        <line class="l1-edge" data-min="1" x1="100" y1="125" x2="155" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#l1Arr)" />
+        <line class="l1-edge" data-min="2" x1="255" y1="102" x2="315" y2="58" stroke="#fbbf24" stroke-width="2" marker-end="url(#l1ArrAmb)" />
+        <line class="l1-edge" data-min="1" x1="255" y1="125" x2="315" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#l1Arr)" />
+        <line class="l1-edge" data-min="2" x1="435" y1="108" x2="495" y2="62" stroke="#38bdf8" stroke-width="2" marker-end="url(#l1Arr)" />
+        <line class="l1-edge" data-min="1" x1="435" y1="125" x2="495" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#l1Arr)" />
+        <line class="l1-edge" data-min="3" x1="435" y1="145" x2="495" y2="205" stroke="#fbbf24" stroke-width="2" marker-end="url(#l1ArrAmb)" />
+        <line class="l1-edge" data-min="3" x1="615" y1="205" x2="675" y2="205" stroke="#fbbf24" stroke-width="2" marker-end="url(#l1ArrAmb)" />
+        <line class="l1-edge" data-min="4" x1="615" y1="125" x2="675" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#l1Arr)" />
+        <line class="l1-edge" data-min="4" x1="615" y1="62" x2="675" y2="52" stroke="#a78bfa" stroke-width="2" />
+
+        <!-- Node: Client -->
+        <g class="l1-node" data-min="1">
+          <rect x="16" y="96" width="84" height="58" rx="11" fill="#131d33" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="58" y="120" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">👤 Users</text>
+          <text x="58" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">Web / App</text>
+        </g>
+
+        <!-- Node: Gateway / LB / Rate Limit -->
+        <g class="l1-node" data-min="1" data-upgrade="2,3">
+          <rect x="158" y="92" width="97" height="66" rx="11" fill="#131d33" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="206" y="116" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">🚪 Gateway</text>
+          <text x="206" y="132" text-anchor="middle" fill="#7dd3fc" font-size="9.5" id="l1GwSub">Nginx Proxy</text>
+          <text x="206" y="147" text-anchor="middle" fill="#94a3b8" font-size="9">HTTPS / Auth</text>
+        </g>
+
+        <!-- Node: CDN (Stage 2) -->
+        <g class="l1-node" data-min="2">
+          <rect x="318" y="20" width="117" height="52" rx="11" fill="#131d33" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="376" y="42" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">🌐 CDN + S3</text>
+          <text x="376" y="59" text-anchor="middle" fill="#94a3b8" font-size="9.5">Ảnh / Static Edge</text>
+        </g>
+
+        <!-- Node: Backend App -->
+        <g class="l1-node" data-min="1" data-upgrade="3">
+          <rect x="318" y="92" width="117" height="68" rx="11" fill="#152544" stroke="#38bdf8" stroke-width="2" />
+          <text x="376" y="116" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">⚙️ Backend App</text>
+          <text x="376" y="133" text-anchor="middle" fill="#4ade80" font-size="9.5" id="l1AppSub">1 Modular Monolith</text>
+          <text x="376" y="149" text-anchor="middle" fill="#94a3b8" font-size="9">REST / Validation</text>
+        </g>
+
+        <!-- Node: Redis Cache (Stage 2) -->
+        <g class="l1-node" data-min="2" data-upgrade="3">
+          <rect x="498" y="20" width="117" height="54" rx="11" fill="#131d33" stroke="#22c55e" stroke-width="1.6" />
+          <text x="556" y="43" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">⚡ Redis</text>
+          <text x="556" y="60" text-anchor="middle" fill="#86efac" font-size="9.5" id="l1RedisSub">Cache + Stampede</text>
+        </g>
+
+        <!-- Node: Primary DB (Stage 1) -->
+        <g class="l1-node" data-min="1" data-upgrade="2">
+          <rect x="498" y="92" width="117" height="68" rx="11" fill="#131d33" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="556" y="116" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">🐘 PostgreSQL</text>
+          <text x="556" y="133" text-anchor="middle" fill="#7dd3fc" font-size="9.5" id="l1DbSub">Primary DB (ACID)</text>
+          <text x="556" y="149" text-anchor="middle" fill="#94a3b8" font-size="9">Index · Cursor</text>
+        </g>
+
+        <!-- Node: Queue + Outbox (Stage 3) -->
+        <g class="l1-node" data-min="3">
+          <rect x="498" y="180" width="117" height="58" rx="11" fill="#131d33" stroke="#fbbf24" stroke-width="1.6" />
+          <text x="556" y="204" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">📨 Kafka / MQ</text>
+          <text x="556" y="222" text-anchor="middle" fill="#fcd34d" font-size="9.5">Outbox + DLQ</text>
+        </g>
+
+        <!-- Node: Async Workers (Stage 3) -->
+        <g class="l1-node" data-min="3">
+          <rect x="678" y="180" width="126" height="58" rx="11" fill="#131d33" stroke="#fbbf24" stroke-width="1.6" />
+          <text x="741" y="204" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">🤖 Workers</text>
+          <text x="741" y="222" text-anchor="middle" fill="#fcd34d" font-size="9.5">Mail / Export / AI</text>
+        </g>
+
+        <!-- Node: Read Replica + Shards (Stage 4) -->
+        <g class="l1-node" data-min="4">
+          <rect x="678" y="92" width="126" height="68" rx="11" fill="#131d33" stroke="#a78bfa" stroke-width="1.6" />
+          <text x="741" y="116" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">📚 Replicas</text>
+          <text x="741" y="133" text-anchor="middle" fill="#c4b5fd" font-size="9.5">Read Replica</text>
+          <text x="741" y="149" text-anchor="middle" fill="#94a3b8" font-size="9">Partition / Shard</text>
+        </g>
+
+        <!-- Node: Observability & CI (Stage 4) -->
+        <g class="l1-node" data-min="4">
+          <rect x="678" y="20" width="126" height="54" rx="11" fill="#131d33" stroke="#a78bfa" stroke-width="1.6" />
+          <text x="741" y="43" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">🔭 Ops &amp; CI</text>
+          <text x="741" y="60" text-anchor="middle" fill="#c4b5fd" font-size="9.5">Trace · Zero-DT</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="l1-evo-info">
+      <div class="l1-evo-box">
+        <h4 style="color:#fb7185;">🚨 Nút thắt ở nấc này &amp; Giải pháp</h4>
+        <p id="l1EvoProblem" style="margin:0;line-height:1.58;"></p>
+      </div>
+      <div class="l1-evo-box">
+        <h4 style="color:#38bdf8;">🔗 Concepts cần lôi ra lắp (bấm mở bài)</h4>
+        <div class="l1-chips" id="l1EvoChips"></div>
       </div>
     </div>
-  </details>
+  </div>
 
-  <details class="sec sec-fold" open>
-    <summary class="sec-title"><span>2. Ba Bài Lab Thực Chiến: Build → Break → Fix (Bắt buộc tự chạy ít nhất 1 lần!)</span><span class="sum-acts"><span class="fold-chev">▾</span></span></summary>
-    <div class="sec-body">
-      <div class="box" style="margin-bottom:14px;">
-        <h3 style="color:var(--accent);margin-bottom:6px;">🔥 Lab 1 · Chống bán âm kho &amp; Thanh toán trùng (Flash Sale)</h3>
-        <ul class="deep-list">
-          <li><strong>Build:</strong> Tạo 1 API <code>POST /orders</code> trừ tồn kho sản phẩm (tồn ban đầu = <code>10</code>) bằng câu lệnh đọc-rồi-cập-nhật thông thường trên PostgreSQL.</li>
-          <li><strong>Break:</strong> Dùng <code>k6</code> bắn <strong>200 request song song</strong> mua cùng 1 sản phẩm → quan sát kết quả: số đơn thành công vọt lên 18–25 đơn (bán âm kho!), xuất hiện lỗi trùng đơn khi client retry.</li>
-          <li><strong>Fix &amp; Đo lại:</strong> Áp dụng Atomic Update (<code>UPDATE stock SET qty = qty - 1 WHERE id = $1 AND qty &gt;= 1</code>) hoặc <code>SELECT ... FOR UPDATE</code> (<a href="#sec-6" data-jump="6" style="color:var(--accent);">ACID #06</a>, <a href="#sec-21" data-jump="21" style="color:var(--accent);">Lock #21</a>) + <code>Idempotency-Key</code> (<a href="#sec-17" data-jump="17" style="color:var(--accent);">#17</a>) → bắn lại 200 VUs và xác nhận <strong>đúng 10 đơn thành công, 0 bán âm, 0 đơn trùng</strong>.</li>
-        </ul>
+  <!-- 3 VISUAL LABS: BUILD -> BREAK -> FIX -->
+  <h2 style="font-size:19px;font-weight:800;margin:24px 0 12px;">🔥 3 Bài Lab Thực Chiến (Tự làm sập bằng tải thật → Tự cứu bằng số liệu)</h2>
+
+  <!-- LAB 1 -->
+  <div class="l1-lab-card">
+    <div class="l1-lab-head">
+      <div class="l1-lab-title">Lab 1 · Flash Sale: Chống bán âm kho &amp; Thanh toán trùng</div>
+      <span class="l1-metric-pill">Kết quả: 22 đơn lỗi → Đúng 10/10 đơn chuẩn</span>
+    </div>
+    <div class="l1-bbf-grid">
+      <div class="l1-bbf-col col-build">
+        <span class="l1-bbf-tag">1. Build (Dựng bản ngây thơ)</span>
+        <p>Tạo API <code>POST /orders</code> đọc <code>qty</code> từ PostgreSQL (tồn = <code>10</code>), kiểm tra <code>qty &gt; 0</code> trong code rồi chạy <code>UPDATE qty = qty - 1</code>.</p>
       </div>
-
-      <div class="box" style="margin-bottom:14px;">
-        <h3 style="color:var(--green);margin-bottom:6px;">⚡ Lab 2 · Cứu API chậm 2.500ms xuống &lt; 50ms trên 1.000.000 dòng</h3>
-        <ul class="deep-list">
-          <li><strong>Build:</strong> Seed 1 triệu dòng vào bảng <code>orders</code> (không index), viết API lọc theo <code>(org_id, status, created_at DESC)</code> dùng <code>OFFSET 500000</code> + cố tình để 1 lỗi N+1 query.</li>
-          <li><strong>Break:</strong> Chạy <code>EXPLAIN (ANALYZE, BUFFERS)</code> thấy <code>Seq Scan</code> tốn <code>2.000ms+</code>, bắn tải <code>k6</code> 50 VUs thấy DB CPU 100% và Connection Pool nghẽn.</li>
-          <li><strong>Fix &amp; Đo lại:</strong> Theo đúng thang bậc <a href="#sec-P1" data-jump="P1" style="color:var(--accent);">P1</a>: ① Tạo Composite Index <code>(org_id, status, created_at DESC)</code> (<a href="#sec-7" data-jump="7" style="color:var(--accent);">#07</a>) → ② Diệt N+1 bằng <code>JOIN/IN</code> → ③ Đổi <code>OFFSET</code> sang Keyset/Cursor (<a href="#sec-15" data-jump="15" style="color:var(--accent);">#15</a>) → ④ Bọc Redis Cache 30s có chống Stampede (<a href="#sec-11" data-jump="11" style="color:var(--accent);">#11</a>, <a href="#sec-12" data-jump="12" style="color:var(--accent);">#12</a>) → đo lại thấy <strong>p95 tụt từ 2.500ms xuống &lt; 30ms</strong>.</li>
-        </ul>
+      <div class="l1-bbf-col col-break">
+        <span class="l1-bbf-tag">2. Break (Bắn tải k6 200 VUs)</span>
+        <p>Chạy <code>k6 run --vus 200</code> mua cùng lúc → 20+ request đọc cùng giá trị <code>qty = 10</code> → hệ thống tạo <strong>22 đơn thành công (âm kho -12!)</strong> và trùng đơn khi retry.</p>
       </div>
-
-      <div class="box">
-        <h3 style="color:var(--amber);margin-bottom:6px;">🛡️ Lab 3 · Chống sập dây chuyền khi đối tác ngoài bị treo 5 giây</h3>
-        <ul class="deep-list">
-          <li><strong>Build:</strong> API tạo đơn gọi đồng bộ sang 1 Mock Service (giả lập cổng thanh toán / gửi email / AI) bị delay 5s hoặc trả HTTP 500 ngẫu nhiên 30%.</li>
-          <li><strong>Break:</strong> Bắn 100 VUs vào API → toàn bộ thread pool bị treo cứng chờ Mock Service, ngay cả các API khác không liên quan (<code>GET /health</code>, <code>GET /products</code>) cũng chết theo (Cascading Failure).</li>
-          <li><strong>Fix &amp; Đo lại:</strong> Đặt Timeout cứng + Circuit Breaker + Bulkhead (<a href="#sec-22" data-jump="22" style="color:var(--accent);">#22</a>) → đẩy tác vụ phụ sang RabbitMQ/Kafka + Outbox + DLQ (<a href="#sec-16" data-jump="16" style="color:var(--accent);">#16</a>, <a href="#sec-18" data-jump="18" style="color:var(--accent);">#18</a>, <a href="#sec-23" data-jump="23" style="color:var(--accent);">#23</a>) → gắn <code>trace_id</code> xuyên suốt API → Worker (<a href="#sec-29" data-jump="29" style="color:var(--accent);">#29</a>) → xác nhận <strong>Mock Service chết hẳn nhưng API chính vẫn trả về &lt; 100ms và tự retry thành công khi đối tác sống lại</strong>.</li>
-        </ul>
+      <div class="l1-bbf-col col-fix">
+        <span class="l1-bbf-tag">3. Fix (Lắp đúng Concept)</span>
+        <p>Đổi sang <code>UPDATE ... WHERE qty &gt;= 1</code> hoặc <code>SELECT FOR UPDATE</code> (<a href="#sec-6" data-jump="6" style="color:var(--accent);font-weight:700;">#06</a>, <a href="#sec-21" data-jump="21" style="color:var(--accent);font-weight:700;">#21</a>) + khóa <code>Idempotency-Key</code> (<a href="#sec-17" data-jump="17" style="color:var(--accent);font-weight:700;">#17</a>) → <strong>0 bán âm, 0 đơn trùng</strong>.</p>
       </div>
     </div>
-  </details>
-
-  <details class="sec sec-fold" open>
-    <summary class="sec-title"><span>3. Checklist Tự Đánh Giá: Bạn đang ở nấc nào?</span><span class="sum-acts"><span class="fold-chev">▾</span></span></summary>
-    <div class="sec-body">
-      <div class="box">
-        <ul class="deep-list">
-          <li><strong>Mức 1 — Biết khái niệm:</strong> Giải thích được Redis, Kafka, Index, Lock là gì và chơi đạt &gt; 80% ở <a href="#sec-G1" data-jump="G1" style="color:var(--accent);">G1</a>–<a href="#sec-G3" data-jump="G3" style="color:var(--accent);">G3</a>.</li>
-          <li><strong>Mức 2 — Tự dựng được hệ thống sạch:</strong> Tự vẽ được sơ đồ 5 bước (<a href="#sec-P0" data-jump="P0" style="color:var(--accent);">P0</a>), thiết kế bảng DB chuẩn kiểu + index ngay từ ngày 1, viết API có timeout, pagination, idempotency và chạy 2+ instance không lỗi state.</li>
-          <li><strong>Mức 3 — Tự bắt bệnh &amp; tối ưu bằng số liệu:</strong> Đọc được <code>EXPLAIN ANALYZE</code>, <code>pg_blocking_pids</code>, <code>top/free/ss</code> (<a href="#sec-P6" data-jump="P6" style="color:var(--accent);">P6</a>), tự chạy load test <code>k6</code> chứng minh trước/sau khi tối ưu.</li>
-          <li><strong>Mức 4 — Tư duy kiến trúc &amp; Trade-off (Senior/Lead):</strong> Biết nói <em>"Không cần tách Microservice lúc này"</em>, biết tính nhẩm QPS/dung lượng trước khi code, thiết kế được Zero-Downtime Migration (<a href="#sec-P9" data-jump="P9" style="color:var(--accent);">P9</a>) và review chặt các lỗi bảo mật chí mạng (<a href="#sec-P7" data-jump="P7" style="color:var(--accent);">P7</a>).</li>
-        </ul>
+    <div class="l1-bar-row">
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: Tỷ lệ lỗi âm kho</span><strong style="color:#fb7185;">120% vượt tồn</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:92%;"></div></div>
+      </div>
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: Độ chính xác tồn kho</span><strong style="color:#4ade80;">100% (10/10 đơn)</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:100%;"></div></div>
       </div>
     </div>
-  </details>
+  </div>
 
-  <div class="xref-deep-box" style="margin:18px 0 8px;padding:12px 14px;border-radius:10px;border:1px dashed var(--border);background:var(--bg-card);"><div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">🔗 BẮT ĐẦU CHUỖI HỌC LIỀN MẠCH NGAY:</div><div><a href="#sec-P0" data-jump="P0" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🧭 P0 · Khung 5 Bước Thiết kế từ Số 0 →</a><a href="#sec-P5" data-jump="P5" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🏗️ P5 · 11 Case Study Thực chiến →</a><a href="#sec-P6" data-jump="P6" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🩺 P6 · Bắt bệnh Production (Output thật) →</a></div></div>
+  <!-- LAB 2 -->
+  <div class="l1-lab-card">
+    <div class="l1-lab-head">
+      <div class="l1-lab-title">Lab 2 · Cứu API Danh sách 1.000.000 dòng chậm 2.5 giây</div>
+      <span class="l1-metric-pill">Latency p95: 2.500ms → 28ms (Nhanh 90×)</span>
+    </div>
+    <div class="l1-bbf-grid">
+      <div class="l1-bbf-col col-build">
+        <span class="l1-bbf-tag">1. Build (Seed 1M rows)</span>
+        <p>Tạo bảng <code>orders</code> 1 triệu dòng không index, lọc theo <code>(org_id, status, created_at DESC)</code> dùng <code>OFFSET 500000</code> + để 1 vòng lặp N+1.</p>
+      </div>
+      <div class="l1-bbf-col col-break">
+        <span class="l1-bbf-tag">2. Break (EXPLAIN ANALYZE)</span>
+        <p>Chạy <code>EXPLAIN (ANALYZE, BUFFERS)</code> thấy <code>Seq Scan</code> ngốn <strong>2.500ms</strong>. Bắn 50 VUs → DB CPU chạm <strong>100%</strong>, HikariCP báo timeout.</p>
+      </div>
+      <div class="l1-bbf-col col-fix">
+        <span class="l1-bbf-tag">3. Fix (Thang bậc P1)</span>
+        <p>Đánh Composite Index (<a href="#sec-7" data-jump="7" style="color:var(--accent);font-weight:700;">#07</a>) + diệt N+1 (<a href="#sec-P1" data-jump="P1" style="color:var(--accent);font-weight:700;">P1</a>) + Cursor Pagination (<a href="#sec-15" data-jump="15" style="color:var(--accent);font-weight:700;">#15</a>) + Redis Cache 30s (<a href="#sec-11" data-jump="11" style="color:var(--accent);font-weight:700;">#11</a>, <a href="#sec-12" data-jump="12" style="color:var(--accent);font-weight:700;">#12</a>) → <strong>p95 chỉ còn 28ms</strong>.</p>
+      </div>
+    </div>
+    <div class="l1-bar-row">
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: p95 Latency</span><strong style="color:#fb7185;">2.500 ms</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:96%;"></div></div>
+      </div>
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: p95 Latency</span><strong style="color:#4ade80;">28 ms</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:8%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAB 3 -->
+  <div class="l1-lab-card">
+    <div class="l1-lab-head">
+      <div class="l1-lab-title">Lab 3 · Chống sập dây chuyền khi đối tác ngoài bị treo 5 giây</div>
+      <span class="l1-metric-pill">Uptime API chính: 0% → 99.99% (&lt; 80ms)</span>
+    </div>
+    <div class="l1-bbf-grid">
+      <div class="l1-bbf-col col-build">
+        <span class="l1-bbf-tag">1. Build (Gọi đồng bộ)</span>
+        <p>API tạo đơn gọi HTTP trực tiếp sang Mock Service (giả lập cổng thanh toán / gửi mail / AI) mà không đặt timeout hay queue.</p>
+      </div>
+      <div class="l1-bbf-col col-break">
+        <span class="l1-bbf-tag">2. Break (Delay 5s + 30% lỗi 500)</span>
+        <p>Bắn 100 VUs → toàn bộ thread pool bị kẹt cứng chờ Mock Service → <strong>sập lan sang cả các API đọc sản phẩm</strong> (Cascading Failure).</p>
+      </div>
+      <div class="l1-bbf-col col-fix">
+        <span class="l1-bbf-tag">3. Fix (Cô lập &amp; Bất đồng bộ)</span>
+        <p>Gắn Timeout + Circuit Breaker (<a href="#sec-22" data-jump="22" style="color:var(--accent);font-weight:700;">#22</a>) + đẩy việc phụ sang Queue + Outbox + DLQ (<a href="#sec-16" data-jump="16" style="color:var(--accent);font-weight:700;">#16</a>, <a href="#sec-18" data-jump="18" style="color:var(--accent);font-weight:700;">#18</a>, <a href="#sec-23" data-jump="23" style="color:var(--accent);font-weight:700;">#23</a>) + <code>trace_id</code> (<a href="#sec-29" data-jump="29" style="color:var(--accent);font-weight:700;">#29</a>).</p>
+      </div>
+    </div>
+    <div class="l1-bar-row">
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: API chính khi đối tác chết</span><strong style="color:#fb7185;">Treo 504 Timeout</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:100%;"></div></div>
+      </div>
+      <div class="l1-bar-box">
+        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: API chính trả về + tự retry nền</span><strong style="color:#4ade80;">&lt; 80 ms · 0 mất đơn</strong></div>
+        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:12%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SELF-ASSESSMENT CHECKLIST -->
+  <h2 style="font-size:19px;font-weight:800;margin:26px 0 12px;">🎯 Bảng Tự Kiểm Tra Năng Lực (Tick để lưu tiến độ của bạn)</h2>
+
+  <div class="l1-score-bar">
+    <div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:700;">CẤP ĐỘ HIỆN TẠI CỦA BẠN</div>
+      <div id="l1LevelText" style="font-size:17px;font-weight:800;color:var(--accent);margin-top:2px;">Mức 0 · Mới bắt đầu (0 / 8 tiêu chí)</div>
+    </div>
+    <div style="min-width:220px;flex:1;max-width:340px;">
+      <div class="prog-bar" style="height:9px;margin:0;"><div id="l1ChkBar" class="prog-fill" style="width:0%;"></div></div>
+    </div>
+  </div>
+
+  <div class="l1-chk-grid" id="l1Checklist">
+    <div class="l1-chk-card">
+      <h4><span>🟢 Nấc 1–2 · Dựng Hệ thống Sạch</span><span style="font-size:11px;color:var(--text-muted);">Junior → Mid</span></h4>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c1" /><span>Đạt &gt; 80% câu hỏi ở bộ Game ôn tập <a href="#sec-G1" data-jump="G1" style="color:var(--accent);">G1</a>–<a href="#sec-G3" data-jump="G3" style="color:var(--accent);">G3</a>.</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c2" /><span>Tự vẽ được sơ đồ 5 bước (<a href="#sec-P0" data-jump="P0" style="color:var(--accent);">P0</a>) và chốt kiểu dữ liệu + index chuẩn trước khi code.</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c3" /><span>Viết API Stateless (chạy 2+ pods không lỗi) có Timeout, Pagination &amp; Idempotency.</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c4" /><span>Hoàn thành <strong>Lab 1</strong> (chống bán âm kho bằng tải thật k6).</span></label>
+    </div>
+
+    <div class="l1-chk-card">
+      <h4><span>🟣 Nấc 3–4 · Tối ưu &amp; Kiến trúc</span><span style="font-size:11px;color:var(--text-muted);">Senior → Lead</span></h4>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c5" /><span>Đọc thành thạo <code>EXPLAIN ANALYZE</code>, <code>pg_blocking_pids</code> &amp; <code>top/free/ss</code> (<a href="#sec-P6" data-jump="P6" style="color:var(--accent);">P6</a>).</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c6" /><span>Hoàn thành <strong>Lab 2 &amp; Lab 3</strong> (tối ưu p95 &amp; chống sập dây chuyền có chứng minh số liệu).</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c7" /><span>Biết tính nhẩm QPS/Storage và giải thích rõ Trade-off khi <em>từ chối</em> tách Microservices sớm.</span></label>
+      <label class="l1-chk-item"><input type="checkbox" data-l1c="c8" /><span>Thiết kế được Zero-Downtime Migration (<a href="#sec-P9" data-jump="P9" style="color:var(--accent);">P9</a>) &amp; soi được các lỗi đỏ bảo mật (<a href="#sec-P7" data-jump="P7" style="color:var(--accent);">P7</a>).</span></label>
+    </div>
+  </div>
+
+  <div class="xref-deep-box" style="margin:20px 0 8px;padding:12px 14px;border-radius:10px;border:1px dashed var(--border);background:var(--bg-card);"><div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">🔗 BẮT ĐẦU CHUỖI HỌC LIỀN MẠCH NGAY:</div><div><a href="#sec-P0" data-jump="P0" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🧭 P0 · Khung 5 Bước Thiết kế từ Số 0 →</a><a href="#sec-P5" data-jump="P5" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🏗️ P5 · 11 Case Study Thực chiến →</a><a href="#sec-P6" data-jump="P6" style="display:inline-block;margin:4px 8px 4px 0;padding:6px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.09);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;">🩺 P6 · Bắt bệnh Production →</a></div></div>
   <nav class="pager"><a class="pbtn prev" href="#sec-G3" data-jump="G3">← 🎯 G3 Game Playbooks (P1 → P9)</a><a class="pbtn next" href="#sec-S0" data-jump="S0">🗺️ Quay về S0 Bản đồ Tổng quát →</a></nav>
 </article>
 </main>
@@ -14891,6 +15143,105 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+(function () {
+  var L1_STAGES = {
+    1: {
+      badge: "Nấc 1 · ~10 QPS",
+      gw: "Nginx Proxy", app: "1 Modular Monolith", redis: "Chưa cần", db: "Primary DB (ACID)",
+      problem: "Mục tiêu là ra sản phẩm nhanh & dữ liệu sạch. Tránh tách Microservices sớm! Chỉ cần 1 Modular Monolith + 1 PostgreSQL chốt đúng kiểu dữ liệu, Index khóa ngoại và Auth chuẩn.",
+      chips: [["P0","🧭 P0 Khung 5 Bước"],["P1","🎯 P1 Trước khi Code"],["26","#26 Modular Monolith"],["28","#28 AuthN/AuthZ"]]
+    },
+    2: {
+      badge: "Nấc 2 · ~200 QPS",
+      gw: "Gateway + Rate Limit", app: "1–2 App Instances", redis: "Cache + Stampede", db: "Composite Index",
+      problem: "Nút thắt ĐỌC chậm xuất hiện: bảng phình vài triệu dòng gây Seq Scan, ảnh kéo qua server làm nghẽn băng thông. Giải pháp: đánh Composite Index, đổi sang Cursor Pagination, lắp Redis Cache + CDN và Rate Limit.",
+      chips: [["7","#07 Indexing"],["15","#15 Cursor Pagination"],["11","#11 Caching"],["12","#12 Cache Pitfalls"],["13","#13 CDN"],["4","#04 Rate Limit"]]
+    },
+    3: {
+      badge: "Nấc 3 · ~2.000 QPS",
+      gw: "LB L7 + Rate Limit", app: "Stateless Pods (Auto)", redis: "Cache + Dist. Lock", db: "ACID + Pool Limit",
+      problem: "Nút thắt GHI đồng thời & Sập dây chuyền: Flash Sale gây bán âm kho, gọi API ngoài chậm làm treo thread pool. Giải pháp: Stateless + Load Balancer, Lock + Idempotency, đẩy việc nặng sang Kafka/MQ + Outbox + DLQ và Circuit Breaker.",
+      chips: [["2","#02 Load Balancer"],["6","#06 ACID"],["17","#17 Idempotency"],["21","#21 Locking"],["16","#16 Queue/Kafka"],["18","#18 Outbox"],["22","#22 Circuit Breaker"],["23","#23 DLQ"]]
+    },
+    4: {
+      badge: "Nấc 4 · 10.000+ QPS",
+      gw: "Multi-AZ LB + WAF", app: "K8s Pods + Probes", redis: "Redis Cluster", db: "Primary + Partition",
+      problem: "Nút thắt Vận hành & Dung lượng lớn: 1 DB không gánh nổi cả đọc báo cáo lẫn ghi giao dịch, deploy hay làm rớt request. Giải pháp: Read Replica + Partitioning/Sharding, Zero-Downtime Migration, Full Tracing và CI Gates.",
+      chips: [["8","#08 Replication"],["9","#09 Sharding"],["24","#24 Graceful Shutdown"],["25","#25 Zero-DT Migration"],["29","#29 Observability"],["35","#35 Verification CI"]]
+    }
+  };
+
+  function setL1Stage(n) {
+    var st = L1_STAGES[n];
+    if (!st) return;
+    document.querySelectorAll("[data-l1-stage]").forEach(function (b) {
+      b.classList.toggle("active", Number(b.getAttribute("data-l1-stage")) === n);
+    });
+    var card = document.getElementById("l1EvoCard");
+    if (!card) return;
+    card.querySelectorAll(".l1-node").forEach(function (el) {
+      var min = Number(el.getAttribute("data-min") || "1");
+      var upg = (el.getAttribute("data-upgrade") || "").split(",").map(Number);
+      el.classList.toggle("off", n < min);
+      el.classList.toggle("new", (n === min && min > 1) || upg.indexOf(n) !== -1);
+    });
+    card.querySelectorAll(".l1-edge").forEach(function (el) {
+      var min = Number(el.getAttribute("data-min") || "1");
+      el.classList.toggle("off", n < min);
+    });
+    var setText = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+    setText("l1StageBadge", st.badge);
+    setText("l1GwSub", st.gw);
+    setText("l1AppSub", st.app);
+    setText("l1RedisSub", st.redis);
+    setText("l1DbSub", st.db);
+    setText("l1EvoProblem", st.problem);
+    var chips = document.getElementById("l1EvoChips");
+    if (chips) {
+      chips.innerHTML = st.chips.map(function (c) {
+        return '<a class="l1-chip" href="#sec-' + c[0] + '" data-jump="' + c[0] + '">' + c[1] + ' →</a>';
+      }).join("");
+    }
+  }
+
+  document.querySelectorAll("[data-l1-stage]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setL1Stage(Number(btn.getAttribute("data-l1-stage")));
+    });
+  });
+  setL1Stage(1);
+
+  var CHK_KEY = "be_sd_l1_checklist_v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch (e) {}
+  var boxes = Array.from(document.querySelectorAll("#l1Checklist input[type='checkbox']"));
+  function renderScore() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = Math.round((done / boxes.length) * 100);
+    var bar = document.getElementById("l1ChkBar");
+    if (bar) bar.style.width = pct + "%";
+    var lvl = done === 0 ? "Mức 0 · Mới bắt đầu"
+      : done <= 2 ? "Mức 1 · Nắm nền tảng (Junior)"
+      : done <= 4 ? "Mức 2 · Dựng được hệ thống sạch (Middle)"
+      : done <= 6 ? "Mức 3 · Tối ưu & Bắt bệnh bằng số liệu (Senior)"
+      : "Mức 4 · Tư duy Kiến trúc & Trade-off (Tech Lead)";
+    var t = document.getElementById("l1LevelText");
+    if (t) t.textContent = lvl + " (" + done + " / " + boxes.length + " tiêu chí)";
+  }
+  boxes.forEach(function (b) {
+    var k = b.getAttribute("data-l1c");
+    if (saved[k]) { b.checked = true; b.closest("label").classList.add("done"); }
+    b.addEventListener("change", function () {
+      saved[k] = b.checked;
+      b.closest("label").classList.toggle("done", b.checked);
+      try { localStorage.setItem(CHK_KEY, JSON.stringify(saved)); } catch (e) {}
+      renderScore();
+    });
+  });
+  renderScore();
+})();
 </script>
 </body>
 </html>
