@@ -6629,6 +6629,105 @@ containers:
       <button class="done-btn js-only" type="button" data-done-btn="B1">○ Đánh dấu đã ôn</button>
     </div>
   </header>
+  <!-- Interactive Network Visual Simulator (Part A & Part B) -->
+  <div class="l1-evo-card" id="b1NetSim" style="margin-top:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <div class="e2e-kicker">Mô phỏng Mạng Trực Quan (Hiểu nhanh bằng hình ảnh đời thường)</div>
+        <h2 class="e2e-h2">Bấm thử từng bước để nhìn gói tin chạy qua DNS · TCP · TLS · HTTP &amp; VPC · Firewall · NAT</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="b1TabA" class="e2e-tbtn active">🍜 Phần A · Hành trình Request</button>
+        <button type="button" id="b1TabB" class="e2e-tbtn">🏢 Phần B · Tòa nhà VPC &amp; Firewall</button>
+      </div>
+    </div>
+
+    <!-- VIEW A -->
+    <div id="b1ViewA">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:12px;color:#94a3b8;">Bấm vào từng ô bên dưới hoặc bấm nút để xem gói tin đi qua 4 chặng:</span>
+        <button type="button" id="b1PlayA" class="e2e-play">▶ Chạy tự động</button>
+      </div>
+      <div class="l1-svg-wrap">
+        <svg viewBox="0 0 700 132" xmlns="http://www.w3.org/2000/svg">
+          <line x1="116" y1="62" x2="160" y2="62" stroke="#38bdf8" stroke-width="2.5" class="l1-edge" />
+          <line x1="262" y1="62" x2="306" y2="62" stroke="#38bdf8" stroke-width="2.5" class="l1-edge" />
+          <line x1="408" y1="62" x2="452" y2="62" stroke="#38bdf8" stroke-width="2.5" class="l1-edge" />
+          <line x1="554" y1="62" x2="588" y2="62" stroke="#22c55e" stroke-width="2.5" class="l1-edge" />
+          <circle id="b1PktA" cx="64" cy="62" r="6.5" fill="#fbbf24" />
+          <g class="e2e-node" data-b1-step="0"><rect id="b1r0" x="12" y="28" width="104" height="68" rx="12" fill="#131d33" stroke="#38bdf8" stroke-width="2.4" /><text x="64" y="56" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">👤 Bạn</text><text x="64" y="77" text-anchor="middle" fill="#94a3b8" font-size="11.5">Gõ tên web</text></g>
+          <g class="e2e-node" data-b1-step="1"><rect id="b1r1" x="160" y="28" width="102" height="68" rx="12" fill="#131d33" stroke="#263a61" stroke-width="1.6" /><text x="211" y="56" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">🗺️ 1. DNS</text><text x="211" y="77" text-anchor="middle" fill="#94a3b8" font-size="11.5">Tra số nhà IP</text></g>
+          <g class="e2e-node" data-b1-step="2"><rect id="b1r2" x="306" y="28" width="102" height="68" rx="12" fill="#131d33" stroke="#263a61" stroke-width="1.6" /><text x="357" y="56" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">🤝 2. TCP</text><text x="357" y="77" text-anchor="middle" fill="#94a3b8" font-size="11.5">Alo bắt tay</text></g>
+          <g class="e2e-node" data-b1-step="3"><rect id="b1r3" x="452" y="28" width="102" height="68" rx="12" fill="#131d33" stroke="#263a61" stroke-width="1.6" /><text x="503" y="56" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">🔒 3. TLS</text><text x="503" y="77" text-anchor="middle" fill="#94a3b8" font-size="11.5">Khóa phong bì</text></g>
+          <g class="e2e-node" data-b1-step="4"><rect id="b1r4" x="588" y="28" width="100" height="68" rx="12" fill="#131d33" stroke="#263a61" stroke-width="1.6" /><text x="638" y="56" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">🍜 4. HTTP</text><text x="638" y="77" text-anchor="middle" fill="#94a3b8" font-size="11.5">Trả Menu!</text></g>
+        </svg>
+      </div>
+      <div class="l1-evo-box" style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <strong id="b1TitleA" style="color:#f8fafc;font-size:14px;"></strong>
+          <span id="b1BadgeA" class="e2e-dbadge"></span>
+        </div>
+        <p id="b1AnalogyA" style="margin:0 0 4px;color:#e2e8f0;font-size:13px;"></p>
+        <p id="b1TechA" style="margin:0;color:#94a3b8;font-size:12.2px;"></p>
+      </div>
+    </div>
+
+    <!-- VIEW B -->
+    <div id="b1ViewB" style="display:none;">
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="e2e-mbtn active" data-b1-sim="ok">✅ Khách hợp lệ</button>
+        <button type="button" class="e2e-mbtn" data-b1-sim="hack">🚫 Hacker chọc thẳng DB</button>
+        <button type="button" class="e2e-mbtn" data-b1-sim="nat">📤 App ra ngoài qua NAT</button>
+      </div>
+      <div class="l1-svg-wrap">
+        <svg viewBox="0 0 700 202" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="48" width="114" height="106" rx="12" fill="#131d33" stroke="#263a61" stroke-width="1.6" />
+          <text x="67" y="88" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">🌍 Internet</text>
+          <text x="67" y="108" text-anchor="middle" fill="#94a3b8" font-size="11.5">0.0.0.0/0</text>
+          <text x="67" y="128" text-anchor="middle" fill="#94a3b8" font-size="11.5">Ngoài đường</text>
+
+          <rect x="160" y="10" width="528" height="182" rx="14" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="174" y="28" fill="#7dd3fc" font-size="12" font-weight="800">🏢 VPC (Tòa nhà riêng · 10.0.0.0/16)</text>
+
+          <rect x="176" y="40" width="166" height="140" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="259" y="58" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="800">Sảnh Lễ Tân (Public)</text>
+          <rect x="192" y="68" width="134" height="44" rx="8" fill="#131d33" stroke="#2a3c61" />
+          <text x="259" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">🚪 Nginx / LB</text>
+          <text x="259" y="104" text-anchor="middle" fill="#94a3b8" font-size="11.5">Cửa :443</text>
+          <rect x="192" y="122" width="134" height="44" rx="8" fill="#131d33" stroke="#2a3c61" />
+          <text x="259" y="142" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">📦 NAT Gateway</text>
+          <text x="259" y="158" text-anchor="middle" fill="#94a3b8" font-size="11.5">Ship hộ ra ngoài</text>
+
+          <rect x="372" y="40" width="302" height="140" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5" />
+          <text x="523" y="58" text-anchor="middle" fill="#86efac" font-size="12" font-weight="800">Tầng Bảo Mật (Private · Cấm người lạ)</text>
+          <rect x="388" y="76" width="122" height="68" rx="8" fill="#131d33" stroke="#2a3c61" />
+          <text x="449" y="104" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">⚙️ App Server</text>
+          <text x="449" y="124" text-anchor="middle" fill="#94a3b8" font-size="11.5">0.0.0.0:8080</text>
+          <rect x="538" y="76" width="122" height="68" rx="8" fill="#131d33" stroke="#2a3c61" />
+          <text x="599" y="104" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">🐘 Két sắt DB</text>
+          <text x="599" y="124" text-anchor="middle" fill="#94a3b8" font-size="11.5">Port :5432</text>
+
+          <g id="b1SimOk">
+            <path d="M 124 90 L 190 90" stroke="#22c55e" stroke-width="3" class="l1-edge" fill="none" />
+            <path d="M 328 90 L 386 108" stroke="#22c55e" stroke-width="3" class="l1-edge" fill="none" />
+            <path d="M 512 110 L 536 110" stroke="#22c55e" stroke-width="3" class="l1-edge" fill="none" />
+          </g>
+          <g id="b1SimHack" style="display:none;">
+            <path d="M 124 72 Q 320 2 580 72" stroke="#f43f5e" stroke-width="3" class="l1-edge" fill="none" />
+            <rect x="314" y="14" width="114" height="24" rx="12" fill="#e11d48" />
+            <text x="371" y="30" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">🛡️ CHẶN 100%!</text>
+          </g>
+          <g id="b1SimNat" style="display:none;">
+            <path d="M 449 146 L 449 160 L 328 150" stroke="#f59e0b" stroke-width="3" class="l1-edge" fill="none" />
+            <path d="M 190 146 L 126 124" stroke="#f59e0b" stroke-width="3" class="l1-edge" fill="none" />
+          </g>
+        </svg>
+      </div>
+      <div class="l1-evo-box" style="margin-top:10px;">
+        <p id="b1SimDescB" style="margin:0;color:#e2e8f0;font-size:13px;line-height:1.55;"></p>
+      </div>
+    </div>
+  </div>
   <details class="sec sec-fold" open>
     <summary class="sec-title"><span>1. Định nghĩa chuẩn &amp; Kiến thức cốt lõi (7 chuyên mục)</span><span class="sum-acts"><button class="spk-mini js-only" type="button" data-speak-scope="sec" title="Nghe toàn bộ mục 1">🔊</button><span class="fold-chev">▾</span></span></summary>
     <div class="sec-body">
