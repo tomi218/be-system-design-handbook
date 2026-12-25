@@ -1472,6 +1472,56 @@
     }
     #hideSideBtn { display: none !important; }
   }
+  /* Global Quick Search Modal (Spotlight / Command Palette) */
+  .qs-desk-btn {
+    position: fixed; top: 14px; right: 18px; z-index: 48;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 7px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.28); transition: border-color 0.15s, color 0.15s;
+  }
+  .qs-desk-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .qs-desk-kbd { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); font-family: ui-monospace, Consolas, monospace; }
+  @media (max-width: 960px) { .qs-desk-btn { display: none !important; } }
+
+  .qs-overlay {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px);
+    padding: 14px 12px; align-items: flex-start; justify-content: center;
+  }
+  .qs-overlay.open { display: flex; }
+  .qs-modal {
+    width: 100%; max-width: 620px; max-height: 82vh; max-height: 82dvh;
+    background: var(--bg-side); border: 1.5px solid var(--border); border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: flex; flex-direction: column; overflow: hidden;
+    margin-top: 2vh;
+  }
+  .qs-head { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .qs-input {
+    flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
+    font-size: 15px; outline: none; padding: 4px 2px;
+  }
+  .qs-close {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-muted);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .qs-meta { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px; font-size: 11.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); background: var(--bg); }
+  .qs-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px; }
+  .qs-item {
+    display: block; width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+    padding: 10px 11px; border-radius: 11px; cursor: pointer; color: var(--text); transition: background 0.12s, border-color 0.12s;
+    margin-bottom: 4px;
+  }
+  .qs-item:hover, .qs-item.active { background: var(--bg-hover); border-color: rgba(56,189,248,0.4); }
+  .qs-item-top { display: flex; align-items: center; gap: 8px; }
+  .qs-badge {
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    background: var(--accent-bg); color: var(--accent); flex-shrink: 0; font-family: ui-monospace, Consolas, monospace;
+  }
+  .qs-title { font-size: 13.5px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qs-snip { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .qs-snip mark { background: rgba(245,158,11,0.28); color: inherit; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+  .qs-empty { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -2783,7 +2833,7 @@ class contractsecurityintegrationtest {
   <div class="nojs-ios-tip">⚠️ <strong>Bạn đang mở bằng trình xem nhanh (iPhone Tệp / Zalo Quick Look) bị khóa JavaScript &amp; link nhảy.</strong> Để bấm menu, tra từ viết tắt và chơi 404 câu Game mượt trên iPhone: hãy mở file qua <strong>Safari</strong> (host lên GitHub Pages / Netlify Drop miễn phí) hoặc app <strong>HTML Viewer Q / Documents</strong>. (Bên dưới toàn bộ nội dung vẫn hiển thị đầy đủ để bạn cuộn đọc.)</div>
   <div class="mobile-bar js-only">
     <button class="theme-btn" id="menuBtn" style="padding:8px 12px;font-size:13px;">☰ Mục lục 71 bài</button>
-    <span style="font-size:12.5px;color:var(--text-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sổ tay BA · BE · AI</span>
+    <button type="button" class="theme-btn" id="mobSearchBtn" style="padding:7px 11px;font-size:12.5px;border-color:rgba(56,189,248,0.45);color:var(--accent);font-weight:700;white-space:nowrap;">🔍 Tìm nhanh</button>
   </div>
   
 <article class="lesson" id="sec-S0" data-id="S0" data-kind="showcase">
@@ -16935,6 +16985,164 @@ if ('serviceWorker' in navigator) {
       }
     });
   }
+})();
+</script>
+<button type="button" class="qs-desk-btn js-only" id="deskSearchBtn" title="Tìm nhanh toàn bộ 71 bài (Ctrl+K)">🔍 Tìm nhanh <span class="qs-desk-kbd">Ctrl K</span></button>
+<div class="qs-overlay" id="qsOverlay" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+  <div class="qs-modal">
+    <div class="qs-head">
+      <span style="font-size:16px;">🔍</span>
+      <input type="search" id="qsInput" class="qs-input" placeholder="Tìm bất kỳ kiến thức nào (VD: redis, idor, moscow, dns, fde...)" autocomplete="off" />
+      <button type="button" id="qsClose" class="qs-close">✕ Đóng</button>
+    </div>
+    <div class="qs-meta">
+      <span id="qsCount">Gõ từ khóa để tìm xuyên suốt 71 bài học (hỗ trợ gõ không dấu)</span>
+      <span>Chạm để mở bài</span>
+    </div>
+    <div class="qs-list" id="qsList"></div>
+  </div>
+</div>
+
+<script id="globalQuickSearch">
+(function () {
+  var overlay = document.getElementById("qsOverlay");
+  var input = document.getElementById("qsInput");
+  var list = document.getElementById("qsList");
+  var countEl = document.getElementById("qsCount");
+  var closeBtn = document.getElementById("qsClose");
+  var mobBtn = document.getElementById("mobSearchBtn");
+  var deskBtn = document.getElementById("deskSearchBtn");
+
+  function stripVN(str) {
+    return (str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase();
+  }
+
+  var indexCache = null;
+  function buildIndex() {
+    if (indexCache) return indexCache;
+    indexCache = Array.from(document.querySelectorAll("article.lesson")).map(function (art) {
+      var id = art.getAttribute("data-id") || art.id.replace(/^sec-/, "");
+      var h1 = art.querySelector("h1");
+      var title = h1 ? h1.textContent.trim() : id;
+      var navItem = document.querySelector('.nav-item[data-id="' + id + '"]');
+      var metaSearch = navItem ? (navItem.getAttribute("data-search") || "") : "";
+      var bodyText = (art.innerText || art.textContent || "").replace(/\s+/g, " ").trim();
+      return {
+        id: id,
+        title: title,
+        titleNorm: stripVN(id + " " + title + " " + metaSearch),
+        body: bodyText,
+        bodyNorm: stripVN(bodyText)
+      };
+    });
+    return indexCache;
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function makeSnippet(doc, qNorm) {
+    var pos = doc.bodyNorm.indexOf(qNorm);
+    if (pos < 0) return escHtml(doc.body.slice(0, 140)) + "...";
+    var start = Math.max(0, pos - 45);
+    var end = Math.min(doc.body.length, pos + qNorm.length + 95);
+    var raw = doc.body.slice(start, end);
+    var prefix = start > 0 ? "..." : "";
+    var suffix = end < doc.body.length ? "..." : "";
+    var matchStart = pos - start;
+    var before = escHtml(raw.slice(0, matchStart));
+    var hit = escHtml(raw.slice(matchStart, matchStart + qNorm.length));
+    var after = escHtml(raw.slice(matchStart + qNorm.length));
+    return prefix + before + "<mark>" + hit + "</mark>" + after + suffix;
+  }
+
+  function jumpToLesson(id) {
+    closeModal();
+    var navLink = document.querySelector('.nav-item[data-id="' + id + '"]');
+    if (navLink) {
+      navLink.click();
+    } else {
+      window.location.hash = "#sec-" + id;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderResults(query) {
+    var docs = buildIndex();
+    var q = (query || "").trim();
+    var qNorm = stripVN(q);
+    if (!qNorm) {
+      var quick = ["S0", "B1", "L1", "BA1", "FDE", "11", "16", "22", "31"];
+      var picks = docs.filter(function (d) { return quick.indexOf(d.id) !== -1; });
+      countEl.textContent = "Gợi ý các bài hay xem nhất (gõ để tìm trong " + docs.length + " bài)";
+      list.innerHTML = picks.map(function (d) {
+        return '<button type="button" class="qs-item" data-qs-id="' + d.id + '"><div class="qs-item-top"><span class="qs-badge">' + escHtml(d.id) + '</span><span class="qs-title">' + escHtml(d.title) + '</span></div></button>';
+      }).join("");
+      return;
+    }
+
+    var terms = qNorm.split(/\s+/).filter(Boolean);
+    var scored = [];
+    docs.forEach(function (d) {
+      var allInTitle = terms.every(function (t) { return d.titleNorm.indexOf(t) !== -1; });
+      var allInBody = terms.every(function (t) { return d.titleNorm.indexOf(t) !== -1 || d.bodyNorm.indexOf(t) !== -1; });
+      if (!allInBody) return;
+      var score = allInTitle ? 100 : 10;
+      if (stripVN(d.id) === qNorm) score += 200;
+      if (stripVN(d.title).indexOf(qNorm) !== -1) score += 60;
+      scored.push({ doc: d, score: score });
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+
+    countEl.textContent = "Tìm thấy " + scored.length + " kết quả cho \"" + q + "\"";
+    if (scored.length === 0) {
+      list.innerHTML = '<div class="qs-empty">Không tìm thấy bài nào khớp với <strong>' + escHtml(q) + '</strong>.<br/>Thử từ khóa ngắn hơn như: <code>redis</code>, <code>dns</code>, <code>lock</code>, <code>moscow</code>, <code>fde</code>...</div>';
+      return;
+    }
+
+    list.innerHTML = scored.slice(0, 25).map(function (item) {
+      var d = item.doc;
+      var snip = makeSnippet(d, terms[0]);
+      return '<button type="button" class="qs-item" data-qs-id="' + d.id + '">' +
+        '<div class="qs-item-top"><span class="qs-badge">' + escHtml(d.id) + '</span><span class="qs-title">' + escHtml(d.title) + '</span></div>' +
+        '<div class="qs-snip">' + snip + '</div>' +
+      '</button>';
+    }).join("");
+  }
+
+  function openModal() {
+    overlay.classList.add("open");
+    renderResults(input.value);
+    setTimeout(function () { input.focus(); input.select(); }, 30);
+  }
+  function closeModal() {
+    overlay.classList.remove("open");
+  }
+
+  if (mobBtn) mobBtn.addEventListener("click", openModal);
+  if (deskBtn) deskBtn.addEventListener("click", openModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+  input.addEventListener("input", function () { renderResults(input.value); });
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-qs-id]");
+    if (btn) jumpToLesson(btn.getAttribute("data-qs-id"));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (overlay.classList.contains("open")) closeModal(); else openModal();
+    } else if (e.key === "Escape" && overlay.classList.contains("open")) {
+      closeModal();
+    }
+  });
 })();
 </script>
 </body>
