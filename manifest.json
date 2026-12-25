@@ -1,0 +1,17 @@
+{
+  "name": "35 Concepts BE & System Design",
+  "short_name": "BE System Design",
+  "description": "Sổ tay thực chiến 35 Concepts Backend, System Design & AI Engineering (65 bài học tương tác, đọc offline).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
