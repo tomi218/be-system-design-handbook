@@ -1352,6 +1352,10 @@
     .l1-stage-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .l1-evo-info, .l1-bbf-grid, .l1-chk-grid, .l1-bar-row { grid-template-columns: 1fr; }
   }
+  .l1-story { background: rgba(56,189,248,0.08); border-left: 3px solid #38bdf8; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 13.8px; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .l1-diag-wrap { background: #070d19; border: 1px solid #1b2842; border-radius: 12px; padding: 10px; margin-bottom: 14px; overflow-x: auto; }
+  .l1-diag-wrap svg { display: block; width: 100%; min-width: 600px; height: auto; }
+  .l1-glossary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); align-items: center; font-size: 12px; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -12180,104 +12184,220 @@ class ContractSecurityIntegrationTest {
   </div>
 
   <!-- 3 VISUAL LABS: BUILD -> BREAK -> FIX -->
-  <h2 style="font-size:19px;font-weight:800;margin:24px 0 12px;">🔥 3 Bài Lab Thực Chiến (Tự làm sập bằng tải thật → Tự cứu bằng số liệu)</h2>
+  <h2 style="font-size:19px;font-weight:800;margin:24px 0 6px;">🔥 3 "Tai Nạn" Kinh Điển Khi Chạy Hệ Thống Thật</h2>
+  <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Mỗi bài bên dưới mô phỏng đúng 1 tình huống thật hay làm sập web: <strong>nhìn sơ đồ Đỏ (lúc vỡ) → Xanh (lúc đã sửa)</strong> là hiểu ngay bản chất mà không cần thuộc lòng thuật ngữ.</p>
 
   <!-- LAB 1 -->
   <div class="l1-lab-card">
     <div class="l1-lab-head">
-      <div class="l1-lab-title">Lab 1 · Flash Sale: Chống bán âm kho &amp; Thanh toán trùng</div>
-      <span class="l1-metric-pill">Kết quả: 22 đơn lỗi → Đúng 10/10 đơn chuẩn</span>
+      <div class="l1-lab-title">🔥 Bài 1 · Chống bán âm kho khi nhiều người bấm mua cùng lúc</div>
+      <span class="l1-metric-pill">Trước: Bán lố 22 đơn → Sau: Chuẩn đúng 10/10</span>
     </div>
+
+    <div class="l1-story">
+      <strong>📖 Tình huống đời thật:</strong> Shop chỉ còn đúng <strong>10 suất giảm giá</strong>, nhưng lúc 12h00 có <strong>200 người bấm "Mua ngay" cùng một tích tắc</strong> (hoặc khách thấy mạng chậm nên bấm nút Mua 2 lần liên tiếp).
+    </div>
+
+    <div class="l1-diag-wrap">
+      <svg viewBox="0 0 760 138" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: BAD -->
+        <rect x="6" y="6" width="360" height="126" rx="12" fill="#180d14" stroke="#f43f5e" stroke-opacity="0.45" />
+        <text x="20" y="27" fill="#fda4af" font-size="11.5" font-weight="800">❌ CÁCH CODE THÔNG THƯỜNG (BỊ VỠ)</text>
+        <rect x="18" y="42" width="92" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="64" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">200 người</text>
+        <text x="64" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">bấm cùng 1ms</text>
+        <line x1="112" y1="64" x2="146" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="148" y="42" width="104" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="200" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Cùng đọc kho</text>
+        <text x="200" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">đều thấy còn 10!</text>
+        <line x1="254" y1="64" x2="278" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="280" y="42" width="74" height="44" rx="8" fill="#4c0519" stroke="#f43f5e" />
+        <text x="317" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">22 đơn!</text>
+        <text x="317" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">Âm kho -12</text>
+        <text x="20" y="114" fill="#cbd5e1" font-size="10.5">→ Hậu quả: Không có hàng giao, khách bị trừ tiền 2 lần.</text>
+
+        <!-- Right: GOOD -->
+        <rect x="394" y="6" width="360" height="126" rx="12" fill="#091a14" stroke="#22c55e" stroke-opacity="0.45" />
+        <text x="408" y="27" fill="#86efac" font-size="11.5" font-weight="800">✅ CÁCH SỬA CHUẨN (AN TOÀN 100%)</text>
+        <rect x="406" y="42" width="88" height="44" rx="8" fill="#0f291e" stroke="#4ade80" />
+        <text x="450" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">200 người</text>
+        <text x="450" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">+ Mã đơn riêng</text>
+        <line x1="496" y1="64" x2="524" y2="64" stroke="#4ade80" stroke-width="2" />
+        <rect x="526" y="42" width="114" height="44" rx="8" fill="#0f291e" stroke="#4ade80" />
+        <text x="583" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">🔒 Khóa dòng DB</text>
+        <text x="583" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Xếp hàng trừ từng 1</text>
+        <line x1="642" y1="64" x2="664" y2="64" stroke="#4ade80" stroke-width="2" />
+        <rect x="666" y="42" width="76" height="44" rx="8" fill="#064e3b" stroke="#22c55e" />
+        <text x="704" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">Đúng 10!</text>
+        <text x="704" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">0 âm · 0 trùng</text>
+        <text x="408" y="114" fill="#cbd5e1" font-size="10.5">→ Người thứ 11 lập tức nhận thông báo "Hết hàng" gọn gàng.</text>
+      </svg>
+    </div>
+
     <div class="l1-bbf-grid">
       <div class="l1-bbf-col col-build">
-        <span class="l1-bbf-tag">1. Build (Dựng bản ngây thơ)</span>
-        <p>Tạo API <code>POST /orders</code> đọc <code>qty</code> từ PostgreSQL (tồn = <code>10</code>), kiểm tra <code>qty &gt; 0</code> trong code rồi chạy <code>UPDATE qty = qty - 1</code>.</p>
+        <span class="l1-bbf-tag">1. Cách hay viết sai</span>
+        <p>Đọc số lượng tồn kho lên code rồi mới trừ. Khi 1 người tự test trên máy thì chạy ngon, không thấy lỗi.</p>
       </div>
       <div class="l1-bbf-col col-break">
-        <span class="l1-bbf-tag">2. Break (Bắn tải k6 200 VUs)</span>
-        <p>Chạy <code>k6 run --vus 200</code> mua cùng lúc → 20+ request đọc cùng giá trị <code>qty = 10</code> → hệ thống tạo <strong>22 đơn thành công (âm kho -12!)</strong> và trùng đơn khi retry.</p>
+        <span class="l1-bbf-tag">2. Khi có 200 người bấm cùng lúc</span>
+        <p>Nhiều người cùng thấy kho còn 10 nên hệ thống cho mua lố thành <strong>22 đơn (âm kho)</strong> và tạo đơn trùng nếu bấm đúp.</p>
       </div>
       <div class="l1-bbf-col col-fix">
-        <span class="l1-bbf-tag">3. Fix (Lắp đúng Concept)</span>
-        <p>Đổi sang <code>UPDATE ... WHERE qty &gt;= 1</code> hoặc <code>SELECT FOR UPDATE</code> (<a href="#sec-6" data-jump="6" style="color:var(--accent);font-weight:700;">#06</a>, <a href="#sec-21" data-jump="21" style="color:var(--accent);font-weight:700;">#21</a>) + khóa <code>Idempotency-Key</code> (<a href="#sec-17" data-jump="17" style="color:var(--accent);font-weight:700;">#17</a>) → <strong>0 bán âm, 0 đơn trùng</strong>.</p>
+        <span class="l1-bbf-tag">3. Cách sửa chuẩn</span>
+        <p>Trừ trực tiếp có điều kiện trong Database (khóa dòng để xếp hàng từng người) + gắn mã chống gửi trùng cho mỗi lần bấm Mua.</p>
       </div>
     </div>
-    <div class="l1-bar-row">
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: Tỷ lệ lỗi âm kho</span><strong style="color:#fb7185;">120% vượt tồn</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:92%;"></div></div>
-      </div>
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: Độ chính xác tồn kho</span><strong style="color:#4ade80;">100% (10/10 đơn)</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:100%;"></div></div>
-      </div>
+
+    <div class="l1-glossary">
+      <span>🔗 Đọc kỹ cách làm ở bài:</span>
+      <a class="l1-chip" href="#sec-6" data-jump="6">#06 ACID Transaction →</a>
+      <a class="l1-chip" href="#sec-21" data-jump="21">#21 Khóa đồng thời (Locking) →</a>
+      <a class="l1-chip" href="#sec-17" data-jump="17">#17 Chống trùng (Idempotency) →</a>
     </div>
   </div>
 
   <!-- LAB 2 -->
   <div class="l1-lab-card">
     <div class="l1-lab-head">
-      <div class="l1-lab-title">Lab 2 · Cứu API Danh sách 1.000.000 dòng chậm 2.5 giây</div>
-      <span class="l1-metric-pill">Latency p95: 2.500ms → 28ms (Nhanh 90×)</span>
+      <div class="l1-lab-title">⚡ Bài 2 · Cứu trang danh sách chậm 2,5 giây xuống còn 0,03 giây</div>
+      <span class="l1-metric-pill">Tốc độ: 2.500ms → 28ms (Nhanh gấp 90 lần)</span>
     </div>
+
+    <div class="l1-story">
+      <strong>📖 Tình huống đời thật:</strong> Web mới mở có 1.000 đơn hàng chạy vèo vèo. Sau 1 năm dữ liệu phình lên <strong>1 triệu đơn</strong>, mỗi lần mở trang danh sách phải quay vòng tròn <strong>2,5 giây</strong>, vài chục nhân viên cùng mở là treo luôn Database.
+    </div>
+
+    <div class="l1-diag-wrap">
+      <svg viewBox="0 0 760 138" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: BAD -->
+        <rect x="6" y="6" width="360" height="126" rx="12" fill="#180d14" stroke="#f43f5e" stroke-opacity="0.45" />
+        <text x="20" y="27" fill="#fda4af" font-size="11.5" font-weight="800">❌ KHÔNG MỤC LỤC (QUÉT CẢ 1 TRIỆU DÒNG)</text>
+        <rect x="18" y="42" width="102" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="69" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Lọc đơn hàng</text>
+        <text x="69" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">Trang 500 + N+1</text>
+        <line x1="122" y1="64" x2="152" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="154" y="42" width="112" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="210" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">📖 Lật từng trang</text>
+        <text x="210" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">Đọc hết 1.000.000 dòng</text>
+        <line x1="268" y1="64" x2="288" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="290" y="42" width="64" height="44" rx="8" fill="#4c0519" stroke="#f43f5e" />
+        <text x="322" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">2.5s!</text>
+        <text x="322" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">CPU 100%</text>
+        <text x="20" y="114" fill="#cbd5e1" font-size="10.5">→ Giống tìm 1 chữ trong cuốn sách 1 triệu trang không có mục lục.</text>
+
+        <!-- Right: GOOD -->
+        <rect x="394" y="6" width="360" height="126" rx="12" fill="#091a14" stroke="#22c55e" stroke-opacity="0.45" />
+        <text x="408" y="27" fill="#86efac" font-size="11.5" font-weight="800">✅ CÓ MỤC LỤC (INDEX) + NHỚ TẠM (CACHE)</text>
+        <rect x="406" y="42" width="90" height="44" rx="8" fill="#0f291e" stroke="#4ade80" />
+        <text x="451" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">⚡ Redis Cache</text>
+        <text x="451" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Trả ngay nếu có</text>
+        <line x1="498" y1="64" x2="524" y2="64" stroke="#4ade80" stroke-width="2" />
+        <rect x="526" y="42" width="118" height="44" rx="8" fill="#0f291e" stroke="#4ade80" />
+        <text x="585" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">📑 Tra Index + Cursor</text>
+        <text x="585" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Nhảy thẳng đúng 20 dòng</text>
+        <line x1="646" y1="64" x2="668" y2="64" stroke="#4ade80" stroke-width="2" />
+        <rect x="670" y="42" width="72" height="44" rx="8" fill="#064e3b" stroke="#22c55e" />
+        <text x="706" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">28 ms!</text>
+        <text x="706" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Nhanh 90×</text>
+        <text x="408" y="114" fill="#cbd5e1" font-size="10.5">→ Không cần mua máy chủ đắt tiền, chỉ cần sửa đúng chỗ chậm nhất.</text>
+      </svg>
+    </div>
+
     <div class="l1-bbf-grid">
       <div class="l1-bbf-col col-build">
-        <span class="l1-bbf-tag">1. Build (Seed 1M rows)</span>
-        <p>Tạo bảng <code>orders</code> 1 triệu dòng không index, lọc theo <code>(org_id, status, created_at DESC)</code> dùng <code>OFFSET 500000</code> + để 1 vòng lặp N+1.</p>
+        <span class="l1-bbf-tag">1. Cách hay viết sai</span>
+        <p>Tạo bảng xong quên đánh mục lục (Index), phân trang kiểu nhảy cóc đếm lại từ đầu, và gọi SQL lồng trong vòng lặp.</p>
       </div>
       <div class="l1-bbf-col col-break">
-        <span class="l1-bbf-tag">2. Break (EXPLAIN ANALYZE)</span>
-        <p>Chạy <code>EXPLAIN (ANALYZE, BUFFERS)</code> thấy <code>Seq Scan</code> ngốn <strong>2.500ms</strong>. Bắn 50 VUs → DB CPU chạm <strong>100%</strong>, HikariCP báo timeout.</p>
+        <span class="l1-bbf-tag">2. Khi dữ liệu lên 1 triệu dòng</span>
+        <p>Database phải đọc toàn bộ bảng từ đầu tới cuối → mỗi trang tốn <strong>2,5 giây</strong>, CPU lúc nào cũng 100%.</p>
       </div>
       <div class="l1-bbf-col col-fix">
-        <span class="l1-bbf-tag">3. Fix (Thang bậc P1)</span>
-        <p>Đánh Composite Index (<a href="#sec-7" data-jump="7" style="color:var(--accent);font-weight:700;">#07</a>) + diệt N+1 (<a href="#sec-P1" data-jump="P1" style="color:var(--accent);font-weight:700;">P1</a>) + Cursor Pagination (<a href="#sec-15" data-jump="15" style="color:var(--accent);font-weight:700;">#15</a>) + Redis Cache 30s (<a href="#sec-11" data-jump="11" style="color:var(--accent);font-weight:700;">#11</a>, <a href="#sec-12" data-jump="12" style="color:var(--accent);font-weight:700;">#12</a>) → <strong>p95 chỉ còn 28ms</strong>.</p>
+        <span class="l1-bbf-tag">3. Cách sửa chuẩn</span>
+        <p>Tạo Index theo đúng cột hay lọc, bỏ vòng lặp gọi DB, phân trang nhớ mốc cuối (Cursor) và lưu tạm kết quả 30 giây vào Redis.</p>
       </div>
     </div>
-    <div class="l1-bar-row">
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: p95 Latency</span><strong style="color:#fb7185;">2.500 ms</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:96%;"></div></div>
-      </div>
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: p95 Latency</span><strong style="color:#4ade80;">28 ms</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:8%;"></div></div>
-      </div>
+
+    <div class="l1-glossary">
+      <span>🔗 Đọc kỹ cách làm ở bài:</span>
+      <a class="l1-chip" href="#sec-P1" data-jump="P1">🎯 P1 Tối ưu RAM/CPU →</a>
+      <a class="l1-chip" href="#sec-7" data-jump="7">#07 Indexing →</a>
+      <a class="l1-chip" href="#sec-15" data-jump="15">#15 Cursor Pagination →</a>
+      <a class="l1-chip" href="#sec-11" data-jump="11">#11 Redis Cache →</a>
     </div>
   </div>
 
   <!-- LAB 3 -->
   <div class="l1-lab-card">
     <div class="l1-lab-head">
-      <div class="l1-lab-title">Lab 3 · Chống sập dây chuyền khi đối tác ngoài bị treo 5 giây</div>
-      <span class="l1-metric-pill">Uptime API chính: 0% → 99.99% (&lt; 80ms)</span>
+      <div class="l1-lab-title">🛡️ Bài 3 · Chống chết lây khi dịch vụ bên thứ 3 bị treo</div>
+      <span class="l1-metric-pill">Khi đối tác sập: Web mình vẫn chạy &lt; 80ms</span>
     </div>
+
+    <div class="l1-story">
+      <strong>📖 Tình huống đời thật:</strong> Khách bấm đặt đơn → web của bạn gọi sang <strong>bên thứ 3</strong> (gửi email xác nhận, xuất hóa đơn, gọi AI...). Hôm đó bên thứ 3 bị lỗi treo 5 giây không trả lời.
+    </div>
+
+    <div class="l1-diag-wrap">
+      <svg viewBox="0 0 760 138" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: BAD -->
+        <rect x="6" y="6" width="360" height="126" rx="12" fill="#180d14" stroke="#f43f5e" stroke-opacity="0.45" />
+        <text x="20" y="27" fill="#fda4af" font-size="11.5" font-weight="800">❌ ĐỨNG CHỜ ĐỐI TÁC (CHẾT LÂY CẢ WEB)</text>
+        <rect x="18" y="42" width="84" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="60" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">100 khách</text>
+        <text x="60" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">đặt đơn</text>
+        <line x1="104" y1="64" x2="132" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="134" y="42" width="104" height="44" rx="8" fill="#271420" stroke="#fb7185" />
+        <text x="186" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Server mình</text>
+        <text x="186" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">Đứng chờ 5 giây!</text>
+        <line x1="240" y1="64" x2="266" y2="64" stroke="#fb7185" stroke-width="2" />
+        <rect x="268" y="42" width="86" height="44" rx="8" fill="#4c0519" stroke="#f43f5e" />
+        <text x="311" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">💀 Sập lây</text>
+        <text x="311" y="76" text-anchor="middle" fill="#fda4af" font-size="9.5">Hết luồng xử lý</text>
+        <text x="20" y="114" fill="#cbd5e1" font-size="10.5">→ Hậu quả: Trang xem sản phẩm cũng treo trắng dù không liên quan.</text>
+
+        <!-- Right: GOOD -->
+        <rect x="394" y="6" width="360" height="126" rx="12" fill="#091a14" stroke="#22c55e" stroke-opacity="0.45" />
+        <text x="408" y="27" fill="#86efac" font-size="11.5" font-weight="800">✅ TRẢ LỜI NGAY + ĐẨY VIỆC PHỤ CHẠY NGẦM</text>
+        <rect x="406" y="42" width="96" height="44" rx="8" fill="#0f291e" stroke="#4ade80" />
+        <text x="454" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Server mình</text>
+        <text x="454" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Lưu đơn (&lt;80ms)</text>
+        <line x1="504" y1="64" x2="530" y2="64" stroke="#fbbf24" stroke-width="2" />
+        <rect x="532" y="42" width="96" height="44" rx="8" fill="#1e1b0d" stroke="#fbbf24" />
+        <text x="580" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">📨 Hàng đợi</text>
+        <text x="580" y="76" text-anchor="middle" fill="#fcd34d" font-size="9.5">Queue + Cầu dao</text>
+        <line x1="630" y1="64" x2="656" y2="64" stroke="#4ade80" stroke-width="2" />
+        <rect x="658" y="42" width="84" height="44" rx="8" fill="#064e3b" stroke="#22c55e" />
+        <text x="700" y="61" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">🤖 Worker</text>
+        <text x="700" y="76" text-anchor="middle" fill="#86efac" font-size="9.5">Tự thử lại sau</text>
+        <text x="408" y="114" fill="#cbd5e1" font-size="10.5">→ Khách nhận xác nhận ngay; đối tác sống lại Worker tự gửi bù.</text>
+      </svg>
+    </div>
+
     <div class="l1-bbf-grid">
       <div class="l1-bbf-col col-build">
-        <span class="l1-bbf-tag">1. Build (Gọi đồng bộ)</span>
-        <p>API tạo đơn gọi HTTP trực tiếp sang Mock Service (giả lập cổng thanh toán / gửi mail / AI) mà không đặt timeout hay queue.</p>
+        <span class="l1-bbf-tag">1. Cách hay viết sai</span>
+        <p>Gọi trực tiếp sang dịch vụ gửi mail / thanh toán / AI ngay trong lúc khách đang đợi màn hình quay.</p>
       </div>
       <div class="l1-bbf-col col-break">
-        <span class="l1-bbf-tag">2. Break (Delay 5s + 30% lỗi 500)</span>
-        <p>Bắn 100 VUs → toàn bộ thread pool bị kẹt cứng chờ Mock Service → <strong>sập lan sang cả các API đọc sản phẩm</strong> (Cascading Failure).</p>
+        <span class="l1-bbf-tag">2. Khi bên thứ 3 bị treo 5 giây</span>
+        <p>Server của mình đứng chờ hết nhân lực → <strong>kẹt cứng toàn bộ website</strong>, khách vào xem hàng cũng bị lỗi 504.</p>
       </div>
       <div class="l1-bbf-col col-fix">
-        <span class="l1-bbf-tag">3. Fix (Cô lập &amp; Bất đồng bộ)</span>
-        <p>Gắn Timeout + Circuit Breaker (<a href="#sec-22" data-jump="22" style="color:var(--accent);font-weight:700;">#22</a>) + đẩy việc phụ sang Queue + Outbox + DLQ (<a href="#sec-16" data-jump="16" style="color:var(--accent);font-weight:700;">#16</a>, <a href="#sec-18" data-jump="18" style="color:var(--accent);font-weight:700;">#18</a>, <a href="#sec-23" data-jump="23" style="color:var(--accent);font-weight:700;">#23</a>) + <code>trace_id</code> (<a href="#sec-29" data-jump="29" style="color:var(--accent);font-weight:700;">#29</a>).</p>
+        <span class="l1-bbf-tag">3. Cách sửa chuẩn</span>
+        <p>Lưu đơn xong báo khách thành công ngay (&lt;80ms), việc gửi mail/gọi đối tác ném vào Hàng đợi (Queue) + đặt cầu dao ngắt tự động khi đối tác lỗi.</p>
       </div>
     </div>
-    <div class="l1-bar-row">
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Trước Fix: API chính khi đối tác chết</span><strong style="color:#fb7185;">Treo 504 Timeout</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-bad" style="width:100%;"></div></div>
-      </div>
-      <div class="l1-bar-box">
-        <div style="display:flex;justify-content:space-between;"><span>Sau Fix: API chính trả về + tự retry nền</span><strong style="color:#4ade80;">&lt; 80 ms · 0 mất đơn</strong></div>
-        <div class="l1-bar-track"><div class="l1-bar-fill-ok" style="width:12%;"></div></div>
-      </div>
+
+    <div class="l1-glossary">
+      <span>🔗 Đọc kỹ cách làm ở bài:</span>
+      <a class="l1-chip" href="#sec-16" data-jump="16">#16 Hàng đợi (Queue/Kafka) →</a>
+      <a class="l1-chip" href="#sec-22" data-jump="22">#22 Cầu dao (Circuit Breaker) →</a>
+      <a class="l1-chip" href="#sec-23" data-jump="23">#23 Hộp thư lỗi (DLQ) →</a>
+      <a class="l1-chip" href="#sec-29" data-jump="29">#29 Truy vết (Trace ID) →</a>
     </div>
   </div>
-
   <!-- INTERACTIVE SELF-ASSESSMENT CHECKLIST -->
   <h2 style="font-size:19px;font-weight:800;margin:26px 0 12px;">🎯 Bảng Tự Kiểm Tra Năng Lực (Tick để lưu tiến độ của bạn)</h2>
 
