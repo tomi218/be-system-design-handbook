@@ -1397,6 +1397,60 @@
   .ba-m-could { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
   .ba-m-wont { background: rgba(148,163,184,0.16); color: #94a3b8; border: 1px solid rgba(148,163,184,0.35); }
   @media (max-width: 820px) { .ba-compare { grid-template-columns: 1fr; } }
+  /* ==================== MOBILE RESPONSIVE POLISH (360px - 960px) ==================== */
+  .mobile-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 55;
+    background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(2px);
+  }
+  .mobile-backdrop.show { display: block; }
+  .side-close-mob { display: none; }
+
+  @media (max-width: 960px) {
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    html.js-ready .sidebar {
+      width: min(86vw, 330px) !important;
+      left: -100vw !important;
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.55);
+      z-index: 65 !important;
+    }
+    html.js-ready .sidebar.open { left: 0 !important; }
+    .side-close-mob {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      width: 28px; height: 28px; border-radius: 7px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .mobile-bar {
+      gap: 8px; padding: 8px 10px !important; margin: 0 -14px 12px !important;
+      padding-left: 14px !important; padding-right: 14px !important;
+      background: var(--bg-side) !important;
+    }
+    .main { width: 100%; max-width: 100vw; padding: 0 12px 64px !important; overflow-x: hidden !important; }
+    .lesson, .l1-evo-card, .l1-lab-card, .ba-card, .ba-hero, .l1-hero, .e2e-card, .sec, .box, .xref-deep-box {
+      max-width: 100% !important; min-width: 0 !important;
+    }
+    .l1-evo-card, .l1-lab-card, .ba-card, .e2e-card { padding: 13px 12px !important; border-radius: 13px !important; }
+    .ba-hero, .l1-hero { padding: 13px 14px !important; }
+    .l1-svg-wrap, .l1-diag-wrap, .e2e-svg-wrap {
+      max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+      padding: 8px 6px !important;
+    }
+    .l1-svg-wrap svg { min-width: 520px !important; }
+    .l1-diag-wrap svg { min-width: 540px !important; }
+    .e2e-svg-wrap svg { min-width: 560px !important; }
+    .l1-svg-wrap::after, .l1-diag-wrap::after {
+      content: "← Vuốt ngang để xem trọn sơ đồ →";
+      display: block; text-align: center; font-size: 11px; color: #64748b; margin-top: 6px;
+    }
+    .doc-header { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+    .header-btns { flex-wrap: wrap !important; gap: 6px !important; }
+    .pager { flex-direction: column !important; gap: 8px !important; }
+    .pbtn { width: 100% !important; text-align: center !important; white-space: normal !important; }
+    .l1-lab-title, .e2e-h2, h1, h2, h3 { overflow-wrap: break-word; word-break: break-word; }
+    .l1-metric-pill { font-size: 11px !important; white-space: normal !important; }
+    .ba-table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
+    .ba-table th, .ba-table td { min-width: 130px; padding: 8px 9px; }
+    .track-pill { font-size: 11px; padding: 6px 3px; }
+  }
 </style>
 </head>
 <body>
@@ -2702,13 +2756,13 @@ class contractsecurityintegrationtest {
     <div class="nav-tier t-ops" data-track="ops">🧪 Phòng Lab · 8 Tai nạn &amp; Sơ đồ Tiến hóa</div>
     <details class="nav-grp" data-grp="-6" data-track="ops" open><summary class="grp-title show-g" data-grp="-6"><span class="grp-lbl"><span class="chev">▾</span>⚙️ Thực hành Build → Break → Fix</span><span class="grp-cnt">1</span></summary><div class="nav-grp-items"><a class="nav-item show-item" href="#sec-L1" data-id="L1" data-grp="-6" data-search="l1 build break fix thuc hanh k6 docker compose load test chong ban am kho flash sale race condition explain analyze 1 trieu dong cursor pagination redis cache circuit breaker dlq outbox trace id lo trinh ghep 35 concepts thanh he thong hoan chinh"><span class="chk show-dot">🧪</span><span class="num">L1</span><span class="ntext" title="Lộ trình Build → Break → Fix (Ghép 35 Concepts thành Hệ thống thật)">8 Tai nạn &amp; Tiến hóa (L1)</span></a></div></details>
   </nav>
-</aside>
+</aside><div class="mobile-backdrop" id="mobileBackdrop"></div>
 
 <main class="main">
   <div class="nojs-ios-tip">⚠️ <strong>Bạn đang mở bằng trình xem nhanh (iPhone Tệp / Zalo Quick Look) bị khóa JavaScript &amp; link nhảy.</strong> Để bấm menu, tra từ viết tắt và chơi 404 câu Game mượt trên iPhone: hãy mở file qua <strong>Safari</strong> (host lên GitHub Pages / Netlify Drop miễn phí) hoặc app <strong>HTML Viewer Q / Documents</strong>. (Bên dưới toàn bộ nội dung vẫn hiển thị đầy đủ để bạn cuộn đọc.)</div>
   <div class="mobile-bar js-only">
     <button class="theme-btn" id="menuBtn" style="padding:8px 12px;font-size:13px;">☰ Mục lục 71 bài</button>
-    <span style="font-size:13px;color:var(--text-muted);font-weight:600;">BA · Product · BE · System Design</span>
+    <span style="font-size:12.5px;color:var(--text-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sổ tay BA · BE · AI</span>
   </div>
   
 <article class="lesson" id="sec-S0" data-id="S0" data-kind="showcase">
@@ -16833,6 +16887,33 @@ if ('serviceWorker' in navigator) {
       else art.insertBefore(widget, art.firstChild);
     }
   });
+})();
+</script>
+<script id="mobileDrawerFix">
+(function () {
+  var side = document.querySelector(".sidebar");
+  var bd = document.getElementById("mobileBackdrop");
+  var closeBtn = document.getElementById("sideCloseMob");
+  var menuBtn = document.getElementById("menuBtn");
+  function syncBd() {
+    if (!side || !bd) return;
+    bd.classList.toggle("show", side.classList.contains("open"));
+  }
+  function closeSide() {
+    if (!side) return;
+    side.classList.remove("open");
+    syncBd();
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function () { setTimeout(syncBd, 10); });
+  if (bd) bd.addEventListener("click", closeSide);
+  if (closeBtn) closeBtn.addEventListener("click", closeSide);
+  if (side) {
+    side.addEventListener("click", function (e) {
+      if (e.target.closest(".nav-item") && window.innerWidth <= 960) {
+        setTimeout(closeSide, 60);
+      }
+    });
+  }
 })();
 </script>
 </body>
