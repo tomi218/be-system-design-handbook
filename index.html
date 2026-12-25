@@ -1451,6 +1451,27 @@
     .ba-table th, .ba-table td { min-width: 130px; padding: 8px 9px; }
     .track-pill { font-size: 11px; padding: 6px 3px; }
   }
+  /* Fix mini-btns overflowing out of sidebar on mobile */
+  .brand-row { flex-wrap: wrap !important; row-gap: 6px !important; }
+  .mini-btns { flex-wrap: wrap !important; max-width: 100% !important; }
+  @media (max-width: 960px) {
+    html.js-ready .sidebar {
+      left: 0 !important;
+      width: min(86vw, 330px) !important;
+      max-width: 86vw !important;
+      overflow: hidden !important;
+      transform: translateX(-110%) !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: transform 0.22s ease, visibility 0.22s ease !important;
+    }
+    html.js-ready .sidebar.open {
+      transform: translateX(0) !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+    #hideSideBtn { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1529,7 +1550,7 @@
 <aside class="sidebar" id="sidebar">
   <div class="side-top">
     <div class="brand-row">
-      <div class="brand"><span class="badge">BE+SD+AI</span> Sổ Tay</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><div class="brand"><span class="badge">BE+SD+AI</span> Sổ Tay</div><button type="button" class="side-close-mob js-only" id="sideCloseMob" title="Đóng mục lục">✕</button></div>
       <div class="mini-btns js-only">
         <button class="theme-btn" id="readModeBtn" title="Chuyển giữa Đọc nhanh (gọn 1 màn hình) và Mở hết toàn bộ">⚡ Gọn</button>
         <button class="theme-btn" id="allModeBtn" title="Xem 1 bài hoặc cuộn toàn bộ">📜 Tất cả</button>

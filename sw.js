@@ -1,4 +1,4 @@
-const CACHE_NAME = "be-system-design-v10";
+const CACHE_NAME = "be-system-design-v11";
 const ASSETS = ["/", "/index.html", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
